@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --mx: 50%;
+  --my: 30%;
+  --bg: #050608;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --accent: #7ce8e0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050608;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(45, 212, 191, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 15%, rgba(148, 163, 184, 0.07) 0%, transparent 60%),
+    #050608;
+  background-attachment: fixed;
+  color: #f4f4f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blackbox AI inspired crisp fine grid mesh */
+.cinevo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Interactive cursor-tracking spotlight aura on homescreen */
+.cursor-spotlight {
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgba(124, 232, 224, 0.13),
+    rgba(255, 255, 255, 0.04) 38%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 232, 224, 0.45);
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)];
+  }
+
+  .glass-panel-strong {
+    @apply bg-[#090b10]/85 backdrop-blur-2xl border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.65)];
+  }
+
+  .glass-card {
+    @apply bg-white/[0.035] backdrop-blur-xl border border-white/10 transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply bg-white/[0.06] border-white/25;
+  }
+
+  /* Crisp Blackbox monochrome pill button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans font-medium text-xs tracking-[0.04em] bg-white text-[#050608] transition-all duration-200;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .btn-primary:hover {
+    @apply bg-[#d7fbf7];
+    box-shadow: 0 0 24px rgba(124, 232, 224, 0.3);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    @apply opacity-35 cursor-not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans font-medium text-xs tracking-[0.03em] text-white/85 border border-white/15 bg-white/[0.04] backdrop-blur-md transition-all duration-200;
+  }
+  .btn-ghost:hover {
+    @apply border-white/35 bg-white/[0.09] text-white;
+  }
+
+  .gold-gradient-text {
+    color: #9bf0ea;
+  }
+}
+
+/* 5 · SPOTLIGHT downward light beam cone inside navbar dock (from uploaded mmmm pic!) */
+.nav-spotlight-cone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.nav-spotlight-beam {
+  clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(124, 232, 224, 0.42) 0%,
+    rgba(124, 232, 224, 0.14) 55%,
+    rgba(124, 232, 224, 0.02) 100%
+  );
+  filter: blur(2px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  body {
+    background: #050608 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

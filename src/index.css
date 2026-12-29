@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --mx: 50%;
+  --my: 30%;
+  --bg: #111113;
+  --blaze: #FF6A00;
+  --blaze-soft: #FF7800;
+  --burnt: rgba(180, 62, 0, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #111113;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse 68% 48% at 15% 0%, rgba(255, 106, 0, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 45% at 88% 18%, rgba(160, 56, 0, 0.12) 0%, transparent 60%),
+    #111113;
+  background-attachment: fixed;
+  color: #f4f4f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Saturated Blaze Orange / burnt-orange charcoal grid lines */
+.cinevo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 106, 0, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 106, 0, 0.11) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Smooth GPU cursor-tracking Blaze Orange spotlight aura */
+.cursor-spotlight {
+  background: radial-gradient(
+    480px circle at var(--mx) var(--my),
+    rgba(255, 106, 0, 0.18),
+    rgba(180, 62, 0, 0.06) 40%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #111113;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 106, 0, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 120, 0, 0.72);
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[#18181b]/75 backdrop-blur-xl border border-[#FF6A00]/20 shadow-[0_12px_40px_rgba(0,0,0,0.48)];
+  }
+
+  .glass-panel-strong {
+    @apply bg-[#141417]/90 backdrop-blur-2xl border border-[#FF6A00]/25 shadow-[0_16px_50px_rgba(0,0,0,0.65)];
+  }
+
+  .glass-card {
+    @apply bg-[#18181b]/70 backdrop-blur-xl border border-white/10 transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply bg-[#1f1f23]/85 border-[#FF6A00]/55 shadow-[0_12px_34px_rgba(255,106,0,0.12)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans font-semibold text-xs tracking-[0.04em] bg-[#FF6A00] text-[#0c0a09] transition-all duration-200;
+    box-shadow: 0 0 24px rgba(255, 106, 0, 0.32), inset 0 1px 0 rgba(255, 220, 185, 0.55);
+  }
+  .btn-primary:hover {
+    @apply bg-[#FF7800];
+    box-shadow: 0 0 32px rgba(255, 120, 0, 0.5);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    @apply opacity-35 cursor-not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans font-medium text-xs tracking-[0.03em] text-zinc-100 border border-[#FF6A00]/30 bg-[#1c1c20]/70 backdrop-blur-md transition-all duration-200;
+  }
+  .btn-ghost:hover {
+    @apply border-[#FF6A00] bg-[#FF6A00]/15 text-white;
+  }
+
+  .gold-gradient-text {
+    color: #FF7800;
+  }
+}
+
+/* Blaze Orange Spotlight beam inside dock navbar */
+.nav-spotlight-beam {
+  clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 106, 0, 0.52) 0%,
+    rgba(255, 120, 0, 0.16) 55%,
+    rgba(255, 106, 0, 0.02) 100%
+  );
+  filter: blur(2px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Opening circular iris reveal directly from top-left logo origin */
+@keyframes cinevo-iris-reveal {
+  0% {
+    clip-path: circle(0px at 42px 34px);
+  }
+  100% {
+    clip-path: circle(155vmax at 42px 34px);
+  }
+}
+.cinevo-iris-active {
+  animation: cinevo-iris-reveal 0.92s cubic-bezier(0.62, 0, 0.22, 1) 0.16s both;
+  will-change: clip-path;
+}
+
+@media print {
+  body {
+    background: #111113 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
